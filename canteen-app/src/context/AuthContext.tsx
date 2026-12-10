@@ -23,10 +23,17 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   // 1) Keep the session in sync (page refresh, login, logout).
   useEffect(() => {
-    supabase.auth.getSession().then(({ data }) => {
-      setSession(data.session)
-      if (!data.session) setLoading(false)
-    })
+    supabase.auth
+      .getSession()
+      .then(({ data }) => {
+        setSession(data.session)
+        if (!data.session) setLoading(false)
+      })
+      .catch((err) => {
+        console.error('SESSION ERROR:', err)
+        setLoading(false)
+      })
+
     const { data: listener } = supabase.auth.onAuthStateChange((_event, newSession) => {
       setSession(newSession)
       if (!newSession) {
@@ -42,12 +49,26 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (!userId) return
     let cancelled = false
-    supabase
-      .from('profiles')
-      .select('*')
-      .eq('id', userId)
-      .single()
-    
+
+    const fetchProfile = async () => {
+      try {
+        const { data, error } = await supabase
+          .from('profiles')
+          .select('*')
+          .eq('id', userId)
+          .maybeSingle()
+
+        if (cancelled) return
+        if (error) console.error('PROFILE ERROR:', error.message, error.code)
+        setProfile(error ? null : (data as Profile | null))
+      } catch (err) {
+        if (!cancelled) console.error('PROFILE FETCH FAILED:', err)
+      } finally {
+        if (!cancelled) setLoading(false)
+      }
+    }
+
+    void fetchProfile()
     return () => {
       cancelled = true
     }
