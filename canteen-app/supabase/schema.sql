@@ -287,6 +287,9 @@ group by o.status;
 -- =====================================================================
 -- 4. ROW LEVEL SECURITY (enabled on EVERY table)
 -- =====================================================================
+grant usage on schema public to authenticated;
+grant select, insert, update, delete on all tables in schema public to authenticated;
+grant execute on all functions in schema public to authenticated;
 alter table public.profiles     enable row level security;
 alter table public.stalls       enable row level security;
 alter table public.menu_items   enable row level security;

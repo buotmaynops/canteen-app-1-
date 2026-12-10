@@ -47,11 +47,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       .select('*')
       .eq('id', userId)
       .single()
-      .then(({ data, error }) => {
-        if (cancelled) return
-        setProfile(error ? null : (data as Profile))
-        setLoading(false)
-      })
+    
     return () => {
       cancelled = true
     }

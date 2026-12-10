@@ -45,10 +45,14 @@ export default function Menu() {
       .order('name')
 
     if (error) {
-      setError(error.message)
+      console.error('MENU ERROR:', error.message)
+      setError('Could not load menu items: ' + error.message)
     } else {
-      setError(null)
-      setItems((data ?? []) as unknown as MenuItem[])
+      const menuItems = (data ?? []).map((item) => ({
+        ...item,
+        stalls: Array.isArray(item.stalls) ? item.stalls[0] ?? null : item.stalls ?? null,
+      })) as MenuItem[]
+      setItems(menuItems)
     }
     setLoading(false)
   }, [])
