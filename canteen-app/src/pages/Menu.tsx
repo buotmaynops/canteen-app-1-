@@ -20,6 +20,7 @@ type Slot = {
 }
 
 export default function Menu() {
+  const { isAdmin } = useAuth()
   const [items, setItems] = useState<MenuItem[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
