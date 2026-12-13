@@ -19,7 +19,9 @@ const AuthContext = createContext<AuthState | undefined>(undefined)
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [session, setSession] = useState<Session | null>(null)
   const [profile, setProfile] = useState<Profile | null>(null)
-  const [loading, setLoading] = useState(true)
+  const [initialized, setInitialized] = useState(false)
+  // the user id whose profile has finished loading
+  const [profileFor, setProfileFor] = useState<string | null>(null)
 
   // 1) Keep the session in sync (page refresh, login, logout).
   useEffect(() => {
@@ -27,19 +29,19 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       .getSession()
       .then(({ data }) => {
         setSession(data.session)
-        if (!data.session) setLoading(false)
       })
       .catch((err) => {
         console.error('SESSION ERROR:', err)
-        setLoading(false)
       })
+      .finally(() => setInitialized(true))
 
     const { data: listener } = supabase.auth.onAuthStateChange((_event, newSession) => {
       setSession(newSession)
       if (!newSession) {
         setProfile(null)
-        setLoading(false)
+        setProfileFor(null)
       }
+      setInitialized(true)
     })
     return () => listener.subscription.unsubscribe()
   }, [])
@@ -50,7 +52,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     if (!userId) return
     let cancelled = false
 
-    const fetchProfile = async () => {
+    const loadProfile = async () => {
       try {
         const { data, error } = await supabase
           .from('profiles')
@@ -64,15 +66,19 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       } catch (err) {
         if (!cancelled) console.error('PROFILE FETCH FAILED:', err)
       } finally {
-        if (!cancelled) setLoading(false)
+        if (!cancelled) setProfileFor(userId)
       }
     }
 
-    void fetchProfile()
+    void loadProfile()
     return () => {
       cancelled = true
     }
   }, [userId])
+
+  // Still loading until the session is known AND the logged-in user's profile (role) has loaded.
+  // This stops the page from briefly showing the student view to an admin after login.
+  const loading = !initialized || (!!userId && profileFor !== userId)
 
   const signIn: AuthState['signIn'] = async (email, password) => {
     const { error } = await supabase.auth.signInWithPassword({ email, password })

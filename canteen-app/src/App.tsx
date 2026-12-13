@@ -4,9 +4,12 @@ import Layout from './components/Layout'
 import RoleGuard from './components/RoleGuard'
 import Login from './pages/Login'
 import Register from './pages/Register'
+import Home from './pages/Home'
 import Menu from './pages/Menu'
 import Orders from './pages/Orders'
 import Dashboard from './pages/admin/Dashboard'
+import MenuManager from './pages/admin/MenuManager'
+import SlotsManager from './pages/admin/SlotsManager'
 import { envError } from './lib/supabase'
 
 export default function App() {
@@ -34,13 +37,18 @@ export default function App() {
           {/* Any logged-in user */}
           <Route element={<RoleGuard />}>
             <Route element={<Layout />}>
-              <Route path="/" element={<Menu />} />
+              <Route path="/" element={<Home />} />
+              <Route path="/menu" element={<Menu />} />
               <Route path="/orders" element={<Orders />} />
 
               {/* Admin only */}
               <Route element={<RoleGuard role="admin" />}>
                 <Route path="/admin" element={<Dashboard />} />
+                <Route path="/admin/menu" element={<MenuManager />} />
+                <Route path="/admin/slots" element={<SlotsManager />} />
               </Route>
+
+              <Route path="*" element={<p className="p-6 text-gray-600">Page not found.</p>} />
             </Route>
           </Route>
         </Routes>

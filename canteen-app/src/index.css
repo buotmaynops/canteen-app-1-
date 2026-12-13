@@ -1,1 +1,258 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Poppins:wght@600;700&display=swap');
 @import "tailwindcss";
+
+@theme {
+  --font-sans: "Nunito", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Poppins", "Nunito", ui-sans-serif, system-ui, sans-serif;
+
+  /* Raspberry replaces the "orange" scale used across the app */
+  --color-orange-50: #fdeef4;
+  --color-orange-100: #fadbe7;
+  --color-orange-200: #f4b7ce;
+  --color-orange-300: #ec8db1;
+  --color-orange-400: #e25f90;
+  --color-orange-500: #d93d78;
+  --color-orange-600: #c2255c;
+  --color-orange-700: #a61e4d;
+  --color-orange-800: #861a40;
+  --color-orange-900: #6a1635;
+  --color-orange-950: #3d0b1e;
+
+  /* Indigo-tinted neutrals replace the plain gray */
+  --color-gray-50: #f1effb;
+  --color-gray-100: #e7e4f6;
+  --color-gray-200: #d8d4ee;
+  --color-gray-300: #bfbadf;
+  --color-gray-400: #8f89b8;
+  --color-gray-500: #6b6590;
+  --color-gray-600: #504a74;
+  --color-gray-700: #3b3659;
+  --color-gray-800: #2a2644;
+  --color-gray-900: #1b1736;
+  --color-gray-950: #110e26;
+
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.25rem;
+  --shadow-sm: 0 1px 2px rgb(40 30 90 / 0.08), 0 10px 22px -10px rgb(40 30 90 / 0.3);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Pastel aurora: lavender, peach, mint, and pink blending together */
+  body {
+    background-color: #c9c1ee;
+    background-image:
+      radial-gradient(62rem 42rem at 6% -6%, #b6abee 0%, transparent 62%),
+      radial-gradient(52rem 38rem at 96% 6%, #f5b392 0%, transparent 60%),
+      radial-gradient(58rem 42rem at 72% 106%, #8fd3c1 0%, transparent 62%),
+      radial-gradient(44rem 32rem at -2% 96%, #f2a9c9 0%, transparent 62%);
+    background-attachment: fixed;
+    color: var(--color-gray-800);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Soft dotted texture over the aurora */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image: radial-gradient(rgb(255 255 255 / 0.55) 1px, transparent 1.2px);
+    background-size: 22px 22px;
+    opacity: 0.55;
+  }
+
+  h1,
+  h2 {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+  }
+
+  h1 {
+    color: var(--color-gray-900);
+  }
+
+  ::selection {
+    background: var(--color-orange-200);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-orange-400);
+    outline-offset: 2px;
+  }
+}
+
+/* ---------- Glass cards ---------- */
+.bg-white {
+  background-color: rgb(255 255 255 / 0.66);
+  -webkit-backdrop-filter: blur(12px) saturate(1.3);
+  backdrop-filter: blur(12px) saturate(1.3);
+}
+
+input.bg-white,
+select.bg-white,
+textarea.bg-white,
+button.bg-white {
+  background-color: rgb(255 255 255 / 0.9);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* ---------- Colorful accents ---------- */
+
+/* Main buttons and the active menu pill: raspberry to violet */
+button.bg-orange-600:not(:disabled),
+a.bg-orange-600 {
+  background-image: linear-gradient(135deg, #d6336c 0%, #c2255c 45%, #7048e8 100%);
+}
+
+button.bg-orange-600:not(:disabled):hover,
+a.bg-orange-600:hover {
+  filter: brightness(1.08);
+}
+
+/* The line under the navbar */
+header .h-1 {
+  background: linear-gradient(90deg, #7048e8, #d6336c, #f59f6b, #4fc3a1) !important;
+}
+
+/* Hero banners: deep violet with warm peach and pink glows */
+main div[style*='linear-gradient'] {
+  background:
+    radial-gradient(circle at 90% 8%, rgb(255 190 140 / 0.7), transparent 42%),
+    radial-gradient(circle at 8% 112%, rgb(255 105 160 / 0.55), transparent 46%),
+    linear-gradient(125deg, #251b5c 0%, #4a2aa0 52%, #a4287a 100%) !important;
+}
+
+/* The dark "Ready to eat?" block */
+main .bg-gray-900 {
+  background-image: linear-gradient(135deg, #251b5c, #4a2aa0 60%, #8a2a82);
+}
+
+/* Prices in raspberry */
+article .text-orange-600 {
+  color: #c2255c;
+}
+
+/* ---------- Scrollbar ---------- */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgb(80 74 116 / 0.4);
+  border-radius: 99px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* ---------- Hover and press effects ---------- */
+main article {
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+main article:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 30px -14px rgb(60 40 130 / 0.5);
+}
+
+button:not(:disabled),
+a[href],
+select,
+input[type='checkbox'],
+input[type='file'] {
+  cursor: pointer;
+}
+
+button {
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease,
+    border-color 0.15s ease, color 0.15s ease, filter 0.15s ease;
+}
+
+button:not(:disabled):hover {
+  transform: translateY(-1px);
+}
+
+button:not(:disabled):active {
+  transform: translateY(0) scale(0.97);
+}
+
+button.bg-orange-600:not(:disabled):hover {
+  box-shadow: 0 10px 18px -8px rgb(194 37 92 / 0.65);
+}
+
+input,
+select,
+textarea {
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+input:not([type='checkbox']):hover,
+select:hover,
+textarea:hover {
+  border-color: var(--color-orange-300);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  box-shadow: 0 0 0 3px rgb(217 61 120 / 0.28);
+}
+
+main article > img,
+main article > svg,
+main a > img,
+main a > svg {
+  transition: transform 0.4s ease;
+}
+
+main article:hover > img,
+main article:hover > svg,
+main a:hover > img,
+main a:hover > svg {
+  transform: scale(1.06);
+}
+
+tbody tr {
+  transition: background-color 0.15s ease;
+}
+
+tbody tr:hover {
+  background-color: rgb(255 255 255 / 0.55);
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+main > * {
+  animation: fade-up 0.35s ease both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+  button:hover,
+  main article:hover > img,
+  main a:hover > img {
+    transform: none !important;
+  }
+}
