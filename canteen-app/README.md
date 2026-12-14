@@ -1,8 +1,8 @@
-# Campus Canteen Pre-order & Pickup Slot Manager
+﻿# Campus Canteen Pre-order & Pickup Slot Manager
 
 Full-stack web app: students pre-order food and reserve a pickup slot; canteen staff manage stalls, menu, slots, and orders.
 
-**Live URL:** _add your Vercel URL here_
+**Live URL:** https://canteen-app-six-gamma.vercel.app
 
 ## Tech stack
 React + Vite (TypeScript), Tailwind CSS, React Router, Supabase (PostgreSQL, Auth, Row Level Security), GitHub, Vercel.
