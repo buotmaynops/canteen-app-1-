@@ -19,34 +19,32 @@ export default function StatusTracker({ status }: { status: Status }) {
   const current = steps.findIndex((s) => s.key === status)
 
   return (
-    <ol className="flex items-start">
+    <ol className="grid grid-cols-4">
       {steps.map((s, i) => {
         const done = i <= current
         return (
-          <li key={s.key} className="flex flex-1 items-start last:flex-none">
-            <div className="flex flex-col items-center">
+          <li key={s.key} className="relative flex flex-col items-center text-center">
+            {i > 0 && (
               <span
-                className={`flex h-7 w-7 items-center justify-center rounded-full text-xs font-bold ${
-                  done ? 'bg-orange-600 text-white' : 'bg-gray-200 text-gray-500'
-                }`}
-              >
-                {i < current ? '✓' : i + 1}
-              </span>
-              <span
-                className={`mt-1 text-[11px] ${
-                  done ? 'font-semibold text-orange-700' : 'text-gray-500'
-                }`}
-              >
-                {s.label}
-              </span>
-            </div>
-            {i < steps.length - 1 && (
-              <span
-                className={`mx-1 mt-3 h-1 flex-1 rounded ${
-                  i < current ? 'bg-orange-600' : 'bg-gray-200'
+                className={`absolute right-1/2 top-3.5 h-1 w-full -translate-y-1/2 ${
+                  i <= current ? 'bg-orange-600' : 'bg-gray-200'
                 }`}
               />
             )}
+            <span
+              className={`relative z-10 flex h-7 w-7 items-center justify-center rounded-full text-xs font-bold ${
+                done ? 'bg-orange-600 text-white' : 'bg-gray-200 text-gray-500'
+              }`}
+            >
+              {i < current ? '✓' : i + 1}
+            </span>
+            <span
+              className={`mt-1 text-[11px] leading-tight ${
+                done ? 'font-semibold text-orange-700' : 'text-gray-500'
+              }`}
+            >
+              {s.label}
+            </span>
           </li>
         )
       })}
