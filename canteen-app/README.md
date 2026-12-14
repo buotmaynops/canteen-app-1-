@@ -21,3 +21,11 @@ Import the GitHub repo, add `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` as 
 7 normalized (3NF) tables: profiles, stalls, menu_items, pickup_slots, orders, order_items (M:N junction), reviews. RLS is enabled on every table. See `supabase/schema.sql`.
 
 _Add screenshots and the ERD image here._
+
+## Entity-Relationship Diagram
+
+![ERD](erd.png)
+
+## Entity-Relationship Diagram
+
+![ERD](erd.png)

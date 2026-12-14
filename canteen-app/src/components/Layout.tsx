@@ -84,7 +84,7 @@ export default function Layout() {
 
   return (
     <div className="flex min-h-screen flex-col">
-      <header className="sticky top-0 z-20 bg-gray-900 shadow-md">
+      <header className="z-20 bg-gray-900 shadow-md sm:sticky sm:top-0">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-2 gap-y-2 px-4 py-3">
           <Link to="/" className="mr-4 flex items-center gap-2 font-display text-lg font-bold text-white">
             <span className="flex h-9 w-9 items-center justify-center rounded-full bg-orange-600 text-lg">
