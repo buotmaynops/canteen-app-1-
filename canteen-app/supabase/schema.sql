@@ -38,6 +38,7 @@ create table public.menu_items (
   price         numeric(8,2) not null check (price > 0),
   stock         int not null default 0 check (stock >= 0),
   is_available  boolean not null default true,
+  image_url     text,
   unique (stall_id, name)
 );
 
