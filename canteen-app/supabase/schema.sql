@@ -484,6 +484,50 @@ insert into public.pickup_slots (slot_date, start_time, end_time, max_orders) va
   (current_date + 1, '12:00', '12:15', 15);
 
 
+
+-- =====================================================================
+-- 7. STORAGE BUCKETS AND POLICIES (menu pictures and avatars)
+-- =====================================================================
+insert into storage.buckets (id, name, public) values
+  ('menu-images', 'menu-images', true),
+  ('avatars', 'avatars', true)
+on conflict (id) do nothing;
+
+-- avatars: anyone can view; users manage only files in their own folder
+create policy "avatars_public_read" on storage.objects
+  for select to public
+  using (bucket_id = 'avatars');
+
+create policy "avatars_own_insert" on storage.objects
+  for insert to authenticated
+  with check (bucket_id = 'avatars' and (storage.foldername(name))[1] = auth.uid()::text);
+
+create policy "avatars_own_update" on storage.objects
+  for update to authenticated
+  using (bucket_id = 'avatars' and (storage.foldername(name))[1] = auth.uid()::text)
+  with check (bucket_id = 'avatars' and (storage.foldername(name))[1] = auth.uid()::text);
+
+create policy "avatars_own_delete" on storage.objects
+  for delete to authenticated
+  using (bucket_id = 'avatars' and (storage.foldername(name))[1] = auth.uid()::text);
+
+-- menu-images: anyone can view; only admins can upload, change, or delete
+create policy "menu_images_public_read" on storage.objects
+  for select to public
+  using (bucket_id = 'menu-images');
+
+create policy "menu_images_admin_insert" on storage.objects
+  for insert to authenticated
+  with check (bucket_id = 'menu-images' and public.is_admin());
+
+create policy "menu_images_admin_update" on storage.objects
+  for update to authenticated
+  using (bucket_id = 'menu-images' and public.is_admin())
+  with check (bucket_id = 'menu-images' and public.is_admin());
+
+create policy "menu_images_admin_delete" on storage.objects
+  for delete to authenticated
+  using (bucket_id = 'menu-images' and public.is_admin());
 -- =====================================================================
 -- 6. MAKE YOUR FIRST ADMIN (run AFTER you sign up in the app)
 --    Replace the email with your own, then run only this statement.
