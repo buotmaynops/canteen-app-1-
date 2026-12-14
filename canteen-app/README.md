@@ -29,3 +29,9 @@ _Add screenshots and the ERD image here._
 ## Entity-Relationship Diagram
 
 ![ERD](erd.png)
+
+
+## Features
+- Student pre-ordering with pickup slots
+- Admin management of menu, slots, and order status
+- Mobile-friendly layout
