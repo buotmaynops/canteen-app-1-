@@ -84,16 +84,16 @@ export default function Layout() {
 
   return (
     <div className="flex min-h-screen flex-col">
-      <header className="z-20 bg-gray-900 shadow-md sm:sticky sm:top-0">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-2 gap-y-2 px-4 py-3">
-          <Link to="/" className="mr-4 flex items-center gap-2 font-display text-lg font-bold text-white">
+      <header className="sticky top-0 z-20 bg-gray-900 shadow-md">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-2 gap-y-2 px-4 py-2 sm:py-3">
+          <Link to="/" className="mr-auto flex items-center gap-2 font-display text-base font-bold text-white sm:mr-4 sm:text-lg">
             <span className="flex h-9 w-9 items-center justify-center rounded-full bg-orange-600 text-lg">
               🍽️
             </span>
             Campus Canteen
           </Link>
 
-        <nav className="flex flex-wrap gap-1">
+        <nav className="order-last flex w-full gap-1 overflow-x-auto whitespace-nowrap sm:order-none sm:w-auto sm:flex-wrap">
             {isAdmin && (
               <>
                 <NavLink to="/admin" end className={linkClass}>

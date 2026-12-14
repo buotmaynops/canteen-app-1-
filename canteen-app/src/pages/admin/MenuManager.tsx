@@ -231,7 +231,7 @@ export default function MenuManager() {
   return (
     <section>
       <h1 className="text-2xl font-bold">Manage Menu</h1>
-      <p className="mt-1 text-gray-600">Add, edit, or delete menu items and their pictures(v2).</p>
+      <p className="mt-1 text-gray-600">Add, edit, or delete menu items and their pictures.</p>
 
       {error && (
         <p className="mt-4 rounded-md border border-red-200 bg-red-50 p-3 text-sm text-red-700">{error}</p>

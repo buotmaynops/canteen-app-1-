@@ -256,3 +256,17 @@ main > * {
     transform: none !important;
   }
 }
+
+/* Phones: scale down text, boxes and spacing together */
+@media (max-width: 639px) {
+  html {
+    font-size: 14px;
+  }
+
+  /* 16px stops phones from zooming in when a field is tapped */
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+}
