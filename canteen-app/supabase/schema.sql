@@ -533,3 +533,29 @@ create policy "menu_images_admin_delete" on storage.objects
 --    Replace the email with your own, then run only this statement.
 -- =====================================================================
 -- update public.profiles set role = 'admin' where email = 'your-email@example.com';
+-- TRIGGER 3: give the stock back when an order is cancelled
+create or replace function public.restore_stock_on_cancel()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  if old.status <> 'cancelled' and new.status = 'cancelled' then
+    update public.menu_items m
+    set stock = m.stock + oi.quantity
+    from public.order_items oi
+    where oi.order_id = new.id and m.id = oi.menu_item_id;
+  elsif old.status = 'cancelled' and new.status <> 'cancelled' then
+    update public.menu_items m
+    set stock = m.stock - oi.quantity
+    from public.order_items oi
+    where oi.order_id = new.id and m.id = oi.menu_item_id;
+  end if;
+  return new;
+end;
+$$;
+
+create trigger trg_orders_restore_stock
+  after update of status on public.orders
+  for each row execute function public.restore_stock_on_cancel();
